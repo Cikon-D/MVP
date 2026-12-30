@@ -2,7 +2,8 @@ const {db}=require('../database/sequelize/index')
 const bcrypt = require('bcryptjs')
 const jwt = require('jsonwebtoken')
 
-const secretKey='string'
+// Set a strong JWT_SECRET in server/.env; the fallback is for local demos only.
+const secretKey = process.env.JWT_SECRET || 'dev-only-change-me'
 const SignUp = async (req, res) => {
     try {
         const { firstName,lastName, email, password } = req.body;
@@ -46,5 +47,4 @@ const signInUser = async (req, res) => {
     }
 }
 module.exports = {SignUp , signInUser}
-
 

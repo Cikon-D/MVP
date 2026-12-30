@@ -2,12 +2,13 @@
 const { Sequelize, DataTypes } = require("sequelize");
 
 // create a database connection in your application using a Sequelize instance and the config file
+// Local settings come from server/.env (copied from .env.example). Never commit .env.
 const sequelize = new Sequelize(
-  "Digital_Art_Galery",
-  "root",
-  "root",
+  process.env.DB_NAME || "Digital_Art_Galery",
+  process.env.DB_USER || "root",
+  process.env.DB_PASSWORD || "",
   {
-    host: "localhost",
+    host: process.env.DB_HOST || "localhost",
     dialect: "mysql",
   }
 );
